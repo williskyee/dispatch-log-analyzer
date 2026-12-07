@@ -62,6 +62,10 @@ def find_by_response_time(records, min_time, max_time):
         print("Max time needs to be a number")
         return matching_records
 
+    if min_time > max_time:
+        print("Minimum time cannot exceed maximum time")
+        return matching_records
+
     for row in records:
         try:
             response_time = float(row["response_time"])
@@ -142,7 +146,7 @@ def analyze_records(records):
 
 records = load_records("dispatch_records.csv")
 
-results = find_by_time_range(records, "08:00", "abc")
+results = find_by_response_time(records, 5, 7)
 
 if results:
     for row in results:
